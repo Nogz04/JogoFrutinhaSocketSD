@@ -21,7 +21,7 @@ public class Comunicador {
     public boolean conectarCliente(String ip, int porta) {
         try {
             this.socket = new Socket(ip, porta);
-            // IMPORTANTE: O OutputStream DEVE ser criado ANTES do InputStream
+            // O OutputStream DEVE ser criado ANTES do InputStream
             this.out = new ObjectOutputStream(socket.getOutputStream());
             this.in = new ObjectInputStream(socket.getInputStream());
             System.out.println("Cliente conectado ao servidor!");
@@ -89,4 +89,5 @@ public class Comunicador {
             System.err.println("Erro ao fechar conexão: " + e.getMessage());
         }
     }
+
 }
