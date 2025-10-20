@@ -70,7 +70,7 @@ private Comunicador comunicador;
     private void iniciarListenerServidor() {
         new Thread(() -> {
             while (true) {
-                // Recebe um Objeto (que esperamos ser um EstadoJogo)
+                // Recebe um Objeto 
                 Object estadoObj = comunicador.receberObjeto(); 
                 if (estadoObj == null) {
                     JOptionPane.showMessageDialog(this, "Servidor desconectado.");
@@ -88,7 +88,7 @@ private Comunicador comunicador;
     }
     
     /**
-     * Atualiza a tela com base no Objeto EstadoJogo (em vez de uma String).
+     * Atualiza a tela com base no Objeto EstadoJogo
      */
     private void processarEstado(EstadoJogo estado) {
         try {
