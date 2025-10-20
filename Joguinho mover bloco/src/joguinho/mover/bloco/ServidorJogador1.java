@@ -155,8 +155,7 @@ private volatile boolean g1Up, g1Down, g1Left, g1Right;
     }
     
     private void verificarColisaoFruta(JButton ghost, int jogador) {
-        // Usamos 'getBounds().intersects' em vez do 'Movimenta.pegou'
-        // pois 'Movimenta.pegou' não existe no seu arquivo Movimenta.java
+        // Usei 'getBounds().intersects' em vez do 'Movimenta.pegou'
         if (ghost.getBounds().intersects(btn_frutinha.getBounds())) {
             if (jogador == 1) {
                 pontosBranco++;
@@ -173,34 +172,33 @@ private volatile boolean g1Up, g1Down, g1Left, g1Right;
     
     /**
      * Cria um Objeto 'EstadoJogo' com todo o estado para enviar ao cliente.
-     * Esta é a maior mudança: em vez de formatar String, criamos Objetos.
      */
     private EstadoJogo formatarEstado() {
-        // Agora usamos List<GlobalJogo>
+        // usei List<GlobalJogo>
         List<GlobalJogo> componentes = new ArrayList<>();
         
-        // 1. Adiciona Jogador 1
+        // Adiciona Jogador 1
         componentes.add(new GlobalJogo(
                 btn_ghost1.getX(), btn_ghost1.getY(), 
                 btn_ghost1.getWidth(), btn_ghost1.getHeight(), 
                 GlobalJogo.JOGADOR1 // <- constante em uso
         ));
         
-        // 2. Adiciona Jogador 2
+        // Adiciona Jogador 2
         componentes.add(new GlobalJogo(
                 btn_ghost2.getX(), btn_ghost2.getY(), 
                 btn_ghost2.getWidth(), btn_ghost2.getHeight(), 
                 GlobalJogo.JOGADOR2 // <- constante em uso
         ));
         
-        // 3. Adiciona Fruta
+        // Adiciona Fruta
         componentes.add(new GlobalJogo(
                 btn_frutinha.getX(), btn_frutinha.getY(), 
                 btn_frutinha.getWidth(), btn_frutinha.getHeight(), 
                 GlobalJogo.FRUTA // <- constante em uso
         ));
         
-        // 4. Adiciona todos os Obstáculos
+        // Adiciona todos os Obstáculos
         for (JButton obs : GlobalJogo.getObstaculos()) {
              componentes.add(new GlobalJogo(
                 obs.getX(), obs.getY(), 
@@ -209,7 +207,7 @@ private volatile boolean g1Up, g1Down, g1Left, g1Right;
             ));
         }
 
-        // 5. Cria e retorna o objeto de estado com os pontos
+        // Cria e retorna o objeto de estado com os pontos
         return new EstadoJogo(
                 componentes, 
                 String.valueOf(pontosBranco), 
@@ -394,3 +392,4 @@ private volatile boolean g1Up, g1Down, g1Left, g1Right;
     private javax.swing.JLabel lbl_pontosVermelho;
     // End of variables declaration//GEN-END:variables
 }
+
